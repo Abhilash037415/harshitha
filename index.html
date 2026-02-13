@@ -1,0 +1,161 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>Be My Valentine ❤️</title>  
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">  
+<style>  
+*{  
+    margin:0;  
+    padding:0;  
+    box-sizing:border-box;  
+    font-family: 'Poppins', sans-serif;  
+}  body{
+height:100vh;
+overflow:hidden;
+background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ff758c, #ff7eb3);
+background-size: 400% 400%;
+animation: gradientBG 10s ease infinite;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+}
+
+@keyframes gradientBG {
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+position:relative;
+z-index:2;
+}
+
+h1{
+font-size:3rem;
+color:white;
+margin-bottom:30px;
+text-shadow:0 0 20px rgba(255,255,255,0.8);
+}
+
+button{
+padding:12px 30px;
+font-size:1.2rem;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin:10px;
+transition:0.3s;
+position:relative;
+}
+
+#yes{
+background:#ff4b5c;
+color:white;
+box-shadow:0 0 15px #ff4b5c;
+}
+
+#yes:hover{
+transform:scale(1.1);
+}
+
+#no{
+background:white;
+color:#ff4b5c;
+position:absolute;
+}
+
+.message{
+font-size:1.8rem;
+color:white;
+margin-top:20px;
+display:none;
+animation: fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* Floating hearts */
+.heart{
+position:absolute;
+color:white;
+font-size:20px;
+animation: float 10s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform: translateY(100vh) scale(1);
+opacity:1;
+}
+100%{
+transform: translateY(-10vh) scale(1.5);
+opacity:0;
+}
+}
+</style>
+
+</head>  
+<body>  <div class="container">  
+    <h1>Harshitha, Will You Be My Valentine? ❤️</h1>  
+    <button id="yes">Yes ❤️</button>  
+    <button id="no">No 💔</button>  
+    <div class="message" id="message">  
+        I knew you would say yes, Harshitha! ❤️ <br><br>  
+        I loveee youuu sooo much Kanmani 💜 <br><br>  
+        Can't wait to see you ❤️✨  
+    </div>  
+</div>  <script>  
+const noBtn = document.getElementById("no");  
+const yesBtn = document.getElementById("yes");  
+const message = document.getElementById("message");  
+  
+// Move No button randomly  
+noBtn.addEventListener("mouseover", function(){  
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);  
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);  
+    noBtn.style.left = x + "px";  
+    noBtn.style.top = y + "px";  
+});  
+  
+// When Yes is clicked  
+yesBtn.addEventListener("click", function(){  
+    yesBtn.style.display = "none";  
+    noBtn.style.display = "none";  
+    message.style.display = "block";  
+    createHearts(60);  
+});  
+  
+// Create floating hearts  
+function createHearts(num){  
+    for(let i=0; i<num; i++){  
+        let heart = document.createElement("div");  
+        heart.classList.add("heart");  
+        heart.innerHTML = "❤️";  
+        heart.style.left = Math.random() * 100 + "vw";  
+        heart.style.animationDuration = (5 + Math.random() * 5) + "s";  
+        heart.style.fontSize = (15 + Math.random() * 30) + "px";  
+        document.body.appendChild(heart);  
+        setTimeout(() => { heart.remove(); }, 10000);  
+    }  
+}  
+  
+// Background floating hearts continuously  
+setInterval(() => {  
+    let heart = document.createElement("div");  
+    heart.classList.add("heart");  
+    heart.innerHTML = "💖";  
+    heart.style.left = Math.random() * 100 + "vw";  
+    heart.style.animationDuration = (8 + Math.random() * 5) + "s";  
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";  
+    document.body.appendChild(heart);  
+    setTimeout(() => { heart.remove(); }, 12000);  
+}, 800);  
+</script>  </body>  
+</html>
